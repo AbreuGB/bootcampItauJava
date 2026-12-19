@@ -19,7 +19,8 @@ public class Enquanto {
             contadorDoWhile++;
         } while (contadorDoWhile <= 8);
 
-        // Exemplo sem números: pede textos até a pessoa digitar "sair".
+        // Use do while quando a ação precisa acontecer pelo menos uma vez.
+        // Aqui, pede uma resposta (sair ou outro texto) antes de verificar se deve encerrar.
         try (var scanner = new Scanner(System.in)) {
             String resposta;
             do {
