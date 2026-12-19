@@ -10,6 +10,7 @@ public class SwitchCase {
         int day = scanner.nextInt();
 
 //      yield permite retornar a mensagem após o operador ternario definir o case.
+//      usamos yield também quando usamos o arrow (->) para retornar na linha abaixo uma mensagem, nesse caso, o yield retorna a mensagem formatada com o String.format
 //      o String.format permite formatar a mensagem, nesse caso, ele vai substituir o %s pelo valor da variável option
         String message = switch (day) {
             case 1, 7 -> {
