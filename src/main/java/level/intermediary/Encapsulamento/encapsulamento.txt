@@ -1,0 +1,24 @@
+com final ex:
+
+final String teste = "teste";
+teste = ""
+gera um erro, pois travamos que a variável teste sempre será uma string que carrega o valor 'teste', e não será outra coisa, nem uma string vazia
+
+Entrou no Java 17
+Record -> tipo especial de classe
+Os valores dela são imutáveis, como o uso do final String por exemplo.
+E os atributos dessa classe, ao fazer o soutprintLN aparecem de forma diferente no console.
+
+Então o record:
+-É imutável;
+-É obrigatório o construtor atribuir valor;
+-Não permite construtor sem argumento;
+-Só permite propriedades estáticas dentro dele;
+
+É usado constantemente na arq. hexagonal.
+
+
+O QUE É O ARGUMENTO DO CONSTRUTOR?
+
+keyword final no Java
+Essa keyword torna uma variável ou propriedade imutável.No caso de variáveis, ela recebe um valor e não poderá mais ser alterado. Para propriedades de uma classe, a mesma só pode ser definida via construtor e irá assumir durante todo ciclo de vida da classe

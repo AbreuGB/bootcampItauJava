@@ -1,4 +1,4 @@
-package level.basic.logicaFundamentos.exercicios.inweb;
+package level.basic.exercicios.inweb;
 
 import java.util.Scanner;
 

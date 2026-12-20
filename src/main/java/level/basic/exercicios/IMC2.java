@@ -1,4 +1,4 @@
-package level.basic.logicaFundamentos.exercicios;
+package level.basic.exercicios;
 
 import java.util.Locale;
 import java.util.Scanner;

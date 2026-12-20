@@ -1,4 +1,4 @@
-package level.intermediary.exercicios.petShop3;
+package level.intermediary.Encapsulamento.exercicios.petShop3;
 
 public class Pet {
     private final String name;
@@ -8,8 +8,8 @@ public class Pet {
 //    Constructor, atalho: alt+insert , para criar o construtor de todos os atributos da classe, nesse caso, name e clean
     public Pet(String name) {
         this.name = name;
-        this.clean = false;
     }
+
 //    --------SOBRECARGA--------
     public Pet(String name, boolean clean) {
         this.name = name;
