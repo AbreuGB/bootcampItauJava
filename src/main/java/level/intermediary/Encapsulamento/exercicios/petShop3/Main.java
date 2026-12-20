@@ -37,7 +37,8 @@ public class Main {
                 case 7 -> setPetInPetMachine();
                 case 8 -> PET_MACHINE.removePet();
                 case 9 -> PET_MACHINE.wash();
-                case 0 -> System.exit(0);
+                case 0 -> System.out.println("Desligando a máquina.");
+//                case 0 -> System.exit(0);
                 default -> System.out.println("Opção Inválida");
             }
 
@@ -79,9 +80,11 @@ public class Main {
         PET_MACHINE.setPet(pet);
         System.out.println("O pet " + pet.getName() + " foi colocado na máquina");
     }
+
+
 /*
-- NÃO PERMITIR QUE A MÁQUINA SEJA LIMPA CASO TENHA PET NA MÁQUINA;
-- NÃO PERMITIR OUTRO PET NA MÁQUINA ATÉ A RETIRADA DO ATUAL;
+TODO: NÃO PERMITIR QUE A MÁQUINA SEJA LIMPA CASO TENHA PET NA MÁQUINA;
+TODO: NÃO PERMITIR OUTRO PET NA MÁQUINA ATÉ A RETIRADA DO ATUAL;
 */
 
 }
