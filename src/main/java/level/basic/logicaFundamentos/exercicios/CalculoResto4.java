@@ -1,4 +1,4 @@
-package logicaFundamentos.estruturaRepeticao.exercicios;
+package level.basic.logicaFundamentos.exercicios;
 
 import java.util.Scanner;
 

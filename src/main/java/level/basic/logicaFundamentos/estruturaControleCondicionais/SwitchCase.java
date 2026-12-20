@@ -1,4 +1,4 @@
-package logicaFundamentos.estruturaControleCondicionais;
+package level.basic.logicaFundamentos.estruturaControleCondicionais;
 
 import java.util.Scanner;
 

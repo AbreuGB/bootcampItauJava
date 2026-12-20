@@ -1,4 +1,4 @@
-package logicaFundamentos.fundamentos;
+package level.basic.logicaFundamentos.fundamentos;
 
 import java.util.Scanner;
 

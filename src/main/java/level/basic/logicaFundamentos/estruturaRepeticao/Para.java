@@ -1,4 +1,4 @@
-package logicaFundamentos.estruturaRepeticao;
+package level.basic.logicaFundamentos.estruturaRepeticao;
 
 import java.util.Scanner;
 
