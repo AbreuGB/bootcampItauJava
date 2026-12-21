@@ -102,9 +102,6 @@ public non-sealed class Salesman extends Funcionario {
 }
 ```
 
-Aqui está o seu `.md` atualizado com o `instanceof` antes do `Cast`, dois exemplos de `Cast` e a seção de `interface` incluída:
-
-```markdown
 ## `instanceof`
 
 Serve para **perguntar em tempo de execução** qual é a classe real do objeto. É boa prática usar **antes** de fazer um cast, evitando erros.
@@ -209,14 +206,107 @@ public class Salesman extends Funcionario {
 }
 ```
 
+No exemplo acima, `Salesman` recebe os parâmetros `nome` e `comissao`. A instrução `super(nome)` chama o construtor da classe pai e envia o valor recebido no parâmetro `nome`.
+
+```java
+public class HalfPriceTicket extends Ticket {
+    public HalfPriceTicket(String nameMovie, String languageType, double ticketPrice) {
+        super(nameMovie, languageType, ticketPrice);
+    }
+}
+```
+
+Neste exemplo:
+
+- `nameMovie`, `languageType` e `ticketPrice` são os parâmetros do construtor da classe filha `HalfPriceTicket`.
+- `super(...)` chama o construtor da classe pai `Ticket`.
+- Os valores recebidos pela classe filha são enviados ao construtor da classe pai.
+- O construtor pai inicializa os atributos herdados.
+
+Exemplo completo de criação do objeto:
+
+```java
+HalfPriceTicket ingresso =
+    new HalfPriceTicket("Matrix", "Legendado", 30.0);
+```
+
+A sequência ocorre assim:
+
+1. `"Matrix"`, `"Legendado"` e `30.0` são os argumentos passados no `new`.
+2. Eles são recebidos pelos parâmetros do construtor `HalfPriceTicket`.
+3. `super(...)` envia esses valores ao construtor de `Ticket` como argumentos.
+4. `Ticket` inicializa seus atributos e `HalfPriceTicket` continua sua própria inicialização.
+
+`super(...)` não cria outro objeto. Ele é uma chamada ao construtor da superclasse durante a criação do mesmo objeto filho.
+
+`super(...)` não deve ser confundido com `super.metodo()`:
+
+- `super(...)` chama o **construtor** da superclasse.
+- `super.metodo()` chama um **método** herdado da superclasse.
+- `super(...)` normalmente deve ser a primeira instrução do construtor da classe filha.
+
+### Parâmetros e argumentos em `super(...)`
+
+Na declaração do construtor da classe filha, os nomes dentro dos parênteses são os **parâmetros**:
+
+```java
+public HalfPriceTicket(String nameMovie, String languageType, double ticketPrice) {
+//                     ↑
+//                     parâmetros do construtor da classe filha
+}
+```
+
+- `String nameMovie` é um parâmetro do tipo `String`.
+- `String languageType` é um parâmetro do tipo `String`.
+- `double ticketPrice` é um parâmetro do tipo `double`.
+- Os parâmetros são variáveis declaradas para receber valores durante a chamada do construtor.
+
+Na chamada de `super(...)`, os valores enviados são os **argumentos**:
+
+```java
+super(nameMovie, languageType, ticketPrice);
+//    ↑          ↑             ↑
+//    argumentos enviados ao construtor da classe pai
+```
+
+- `nameMovie` envia o valor recebido pelo parâmetro `nameMovie` da classe filha.
+- `languageType` envia o valor recebido pelo parâmetro `languageType` da classe filha.
+- `ticketPrice` envia o valor recebido pelo parâmetro `ticketPrice` da classe filha.
+
+Na criação do objeto, os valores literais também são argumentos:
+
+```java
+new HalfPriceTicket("Matrix", "Legendado", 30.0);
+//                   ↑        ↑           ↑
+//                   argumentos passados ao construtor da classe filha
+```
+
+Resumo visual:
+
+```text
+public HalfPriceTicket(String nameMovie, String languageType, double ticketPrice)
+//                     ↓ parâmetros declarados na definição do construtor
+
+super(nameMovie, languageType, ticketPrice)
+//    ↓ argumentos enviados na chamada do construtor da classe pai
+```
+
+A diferença depende da posição:
+
+- **Na declaração:** `nameMovie` é um parâmetro que recebe um valor.
+- **Na chamada de `super(...)`:** `nameMovie` é usado como argumento, enviando seu valor atual.
+- **Na chamada de `new`:** `"Matrix"` é um argumento enviado ao construtor da classe filha.
+
 2. **Chamando um método da classe pai (`super.metodo()`):**
+
 ```java
 @Override
 public double calcularBonus() {
     return super.calcularBonus() + 50.0;
 }
 ```
-```
+
+---
 
 # Dúvidas Gerais de Java (POO)
 
@@ -224,10 +314,76 @@ public double calcularBonus() {
 
 São os **valores de entrada** que você passa entre parênteses na hora de criar um objeto com `new`, para inicializar os dados dele.
 
+### Para que serve o construtor?
+
+O construtor serve para preparar o objeto no momento da sua criação e inicializar seus atributos com os valores necessários. Ver comentários da classe Ingresso pra complemento.
+
+Ele permite que objetos da mesma classe sejam criados com dados diferentes:
+
+```java
+Ingresso ingressoA = new Ingresso("Avatar", "Legendado", 30.0);
+Ingresso ingressoB = new Ingresso("Matrix", "Dublado", 35.0);
+```
+
+Nesse exemplo:
+
+- `ingressoA` começa com os dados do filme `"Avatar"`;
+- `ingressoB` começa com os dados do filme `"Matrix"`;
+- cada objeto possui seus próprios valores nos atributos.
+
+```java
+public Ingresso(String nameMovie, String languageType, double ticketPrice) {
+    this.nameMovie = nameMovie;
+    this.languageType = languageType;
+    this.ticketPrice = ticketPrice;
+}
+```
+
+- `nameMovie`, `languageType` e `ticketPrice` são os **parâmetros** declarados pelo construtor.
+- `String` e `double` indicam os tipos dos valores que esses parâmetros podem receber.
+- `this.nameMovie` representa o atributo do objeto que está sendo criado.
+- `nameMovie`, sem `this`, representa o parâmetro recebido pelo construtor.
+- `this.nameMovie = nameMovie` atribui o valor recebido ao atributo correspondente do novo objeto.
+
+O construtor é chamado junto com `new`:
+
 ```java
 // "Rex" é o argumento passado para o parâmetro 'name' do construtor
 Pet pet = new Pet("Rex");
 ```
+
+## Parâmetro, Argumento e Setter
+
+Em Java, um **parâmetro** é a variável declarada na assinatura de um método para receber um valor. Na hora da chamada, o valor enviado é chamado de **argumento**.
+
+```java
+public void setNameMovie(String nameMovie) {
+    this.nameMovie = nameMovie;
+}
+```
+
+- `String nameMovie` é o parâmetro do método.
+- `nameMovie`, sem `this`, representa o parâmetro recebido.
+- `this.nameMovie` representa o atributo da instância atual.
+- `String` informa que o parâmetro deve receber um texto.
+
+O setter não cria o argumento. O valor já existe na chamada do método e é usado para alterar o objeto relacionado à chamada:
+
+```java
+Ingresso ingressoA = new Ingresso("Avatar", "Legendado", 30.0);
+Ingresso ingressoB = new Ingresso("Matrix", "Dublado", 35.0);
+
+ingressoA.setNameMovie("Titanic");
+
+System.out.println(ingressoA.getNameMovie()); // Titanic
+System.out.println(ingressoB.getNameMovie()); // Matrix
+```
+
+Nesse caso, cada objeto possui sua própria cópia do atributo `nameMovie`. Alterar `ingressoA` não altera `ingressoB`.
+
+A tradução de `this.nameMovie = nameMovie` é:
+
+> O atributo `nameMovie` deste objeto recebe o valor passado no parâmetro `nameMovie`.
 
 ---
 
