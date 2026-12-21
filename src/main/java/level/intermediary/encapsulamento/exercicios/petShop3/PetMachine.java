@@ -1,4 +1,4 @@
-package level.intermediary.Encapsulamento.exercicios.petShop3;
+package level.intermediary.encapsulamento.exercicios.petShop3;
 
 public class PetMachine {
 
@@ -69,7 +69,7 @@ public class PetMachine {
 
     public void removePet() {
         if (this.pet == null) {
-            System.out.println("O pet" + this.pet.getName() + " foi tirado da máquina");
+            System.out.println("Não há nenhum pet na máquina");
             return;
         }
         this.clean = this.pet.isClean();

@@ -1,4 +1,4 @@
-package level.intermediary.Encapsulamento.exercicios.petShop3;
+package level.intermediary.encapsulamento.exercicios.petShop3;
 
 public class Pet {
     private final String name;

@@ -1,8 +1,8 @@
-package level.intermediary.Encapsulamento.exercicios.petShop3;
+package level.intermediary.encapsulamento.exercicios.petShop3;
 
 import java.util.Scanner;
 
-public class Main {
+public class PetShopMain {
 
 //    PARA O SCANNER PODER SER USADO DENTRO DO METODO MAIN, É NECESSÁRIO SER STATIC
     private final static Scanner SCANNER = new Scanner(System.in);
