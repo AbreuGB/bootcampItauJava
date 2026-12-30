@@ -7,8 +7,8 @@ public class TicketFamily extends Ticket {
 
     private int peopleQuantity;
 
-    public TicketFamily(String nameMovie, String languageType, double ticketPrice, int peopleQuantity) {
-        super(nameMovie, languageType, ticketPrice);
+    public TicketFamily(double ticketPrice, Movie movie, int peopleQuantity) {
+        super(ticketPrice, movie);
         this.peopleQuantity = peopleQuantity;
     }
 

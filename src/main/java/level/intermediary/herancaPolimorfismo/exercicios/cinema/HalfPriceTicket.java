@@ -7,8 +7,8 @@ public class HalfPriceTicket extends Ticket {
 //  O CONSTRUCT SUPER SERVE PARA CHAMAR O CONSTRUTOR DA CLASSE PAI (Ticket).
 //  ELE ENVIA AO CONSTRUTOR PAI OS VALORES RECEBIDOS NOS PARÂMETROS DA CLASSE FILHA.
 //  DENTRO DOS PARENTESES SÃO (PARAMENTROS)
-    public HalfPriceTicket(String nameMovie, String languageType, double ticketPrice) {
-        super(nameMovie, languageType, ticketPrice);
+    public HalfPriceTicket(double ticketPrice, Movie movie) {
+        super(ticketPrice, movie);
 //      super (OS ARGUMENTOS) PASSADOS NO new ENTRAM NOS PARÂMETROS DA CLASSE FILHA.
 //      EM SEGUIDA, ELES SÃO ENVIADOS AO CONSTRUTOR DE Ticket PARA INICIALIZAR OS ATRIBUTOS HERDADOS.
     }
